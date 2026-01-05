@@ -1,0 +1,48 @@
+{
+  "name": "json-key-compare",
+  "author": "Sergio Segrera",
+  "description": "CLI tool to compare JSON files. Useful for i18n files.",
+  "license": "MIT",
+  "version": "0.0.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sergiosegrera/json-key-compare"
+  },
+  "main": "./dist/main.js",
+  "module": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "bin": {
+    "json-key-compare": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/main.js",
+      "require": "./dist/main.js",
+      "types": "./dist/main.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "json",
+    "compare",
+    "json-compare",
+    "i18n",
+    "internationalization"
+  ],
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "biome": "^0.3.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "build": "bun build ./main.ts --target bun --outdir dist && tsc -p tsconfig.build.json",
+    "format": "biome format",
+    "lint": "biome lint"
+  }
+}
